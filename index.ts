@@ -551,7 +551,7 @@ export class NoskeSearch {
   private searchPagination({ id, css }: Pagination): void {
     if (!id) throw new Error("search pagination id is not defined");
     const pagination = document.querySelector<HTMLDivElement>(`#${id}`);
-    pagination!.innerHTML = `<div id="${id}-init"
+    pagination!.innerHTML = `<div id="${id}-init" aria-label="Pagination"
                               class="${css?.div || this.paginationcss}"></div>`;
   }
 
@@ -563,7 +563,7 @@ export class NoskeSearch {
       `#${this.container}`,
     );
     container!.innerHTML = `<div id="${id}" class="${css?.div || this.div1css}">
-        <select id="${`${id}-select`}"
+        <select id="${`${id}-select`}" aria-label="Query type"
           class="${css?.select || this.selectQueryCss}">
           <option value="simple">simple</option>
           <option value="cql">cql</option>
@@ -574,8 +574,9 @@ export class NoskeSearch {
           class="${css?.input || this.inputcss}"
           placeholder="${placeholder || this.inputPlaceholder}"
           autocomplete="off"
+          aria-label="Search query"
         />
-        <button id="noske-search-button" class="${css?.button || this.buttoncss}">${button || this.button}</button>
+        <button id="noske-search-button" class="${css?.button || this.buttoncss}" aria-label="Search">${button || this.button}</button>
       </div>
     `;
   }
