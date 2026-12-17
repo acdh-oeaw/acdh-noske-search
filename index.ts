@@ -337,7 +337,13 @@ export class NoskeSearch {
           if (init) {
             // @ts-ignore
             const query = e.target!.value;
-            if (query.startsWith("[") === true) {
+            if (
+              query.startsWith("[") === true ||
+              query.startsWith('"') === true ||
+              query.startsWith("'") === true ||
+              query.includes(" ") === true ||
+              query === ""
+            ) {
               clearAutocomplete();
               return;
             }
